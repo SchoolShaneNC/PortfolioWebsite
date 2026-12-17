@@ -1,0 +1,76 @@
+
+:root {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #F5F5F5;
+    background: #0B0B0D;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    --color-background: #0B0B0D;
+    --color-red: #B91C1C;
+    --color-orange: #EA580C;
+    --color-amber: #F59E0B;
+    --color-yellow: #FACC15;
+
+    --color-text: #F5F5F5;
+    --color-muted: #A1A1AA;
+
+    --navbar-height: 76px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--navbar-height);
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--color-background);
+}
+
+button,
+a {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 4px;
+}
+
+::selection {
+    color: #FFFFFF;
+    background: var(--color-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

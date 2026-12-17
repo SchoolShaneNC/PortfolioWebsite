@@ -1,0 +1,376 @@
+
+.animated-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #0B0B0D;
+}
+
+.lava-shape {
+    position: absolute;
+
+    border-radius: 50%;
+    opacity: 0.55;
+
+    filter: blur(32px);
+    mix-blend-mode: screen;
+
+    will-change: transform, border-radius, opacity;
+}
+
+/* Large dominant shapes */
+
+.lava-one {
+    width: 480px;
+    height: 380px;
+    top: 3%;
+    left: -8%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #EA580C 0%,
+        #B91C1C 45%,
+        transparent 75%
+    );
+
+    animation: lava-move-one 15s ease-in-out infinite alternate;
+}
+
+.lava-two {
+    width: 550px;
+    height: 420px;
+    top: 10%;
+    right: -10%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #F59E0B 0%,
+        #EA580C 40%,
+        transparent 75%
+    );
+
+    animation: lava-move-two 18s ease-in-out infinite alternate;
+}
+
+.lava-three {
+    width: 420px;
+    height: 520px;
+    top: 35%;
+    left: 25%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #B91C1C 0%,
+        #EA580C 45%,
+        transparent 75%
+    );
+
+    animation: lava-move-three 16s ease-in-out infinite alternate;
+}
+
+.lava-four {
+    width: 500px;
+    height: 380px;
+    top: 55%;
+    right: -5%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #FACC15 0%,
+        #F59E0B 40%,
+        transparent 75%
+    );
+
+    animation: lava-move-four 19s ease-in-out infinite alternate;
+}
+
+/* Medium floating shapes */
+
+.lava-five {
+    width: 280px;
+    height: 220px;
+    top: 20%;
+    left: 35%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #FACC15 0%,
+        #EA580C 55%,
+        transparent 80%
+    );
+
+    animation: lava-move-three 12s ease-in-out infinite alternate-reverse;
+}
+
+.lava-six {
+    width: 350px;
+    height: 270px;
+    top: 5%;
+    left: 65%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #B91C1C 0%,
+        #EA580C 50%,
+        transparent 80%
+    );
+
+    animation: lava-move-one 17s ease-in-out infinite alternate-reverse;
+}
+
+.lava-seven {
+    width: 320px;
+    height: 260px;
+    top: 65%;
+    left: 5%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #EA580C 0%,
+        #F59E0B 50%,
+        transparent 80%
+    );
+
+    animation: lava-move-two 14s ease-in-out infinite alternate;
+}
+
+.lava-eight {
+    width: 260px;
+    height: 340px;
+    top: 75%;
+    left: 45%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #B91C1C 0%,
+        #F59E0B 50%,
+        transparent 80%
+    );
+
+    animation: lava-move-four 13s ease-in-out infinite alternate-reverse;
+}
+
+/* Smaller organic shapes */
+
+.lava-nine {
+    width: 190px;
+    height: 160px;
+    top: 35%;
+    left: 5%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #FACC15 0%,
+        #EA580C 60%,
+        transparent 85%
+    );
+
+    animation: lava-move-two 11s ease-in-out infinite alternate-reverse;
+}
+
+.lava-ten {
+    width: 220px;
+    height: 180px;
+    top: 40%;
+    right: 15%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #B91C1C 0%,
+        #EA580C 55%,
+        transparent 85%
+    );
+
+    animation: lava-move-one 13s ease-in-out infinite alternate;
+}
+
+.lava-eleven {
+    width: 170px;
+    height: 230px;
+    top: 80%;
+    right: 30%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #FACC15 0%,
+        #F59E0B 55%,
+        transparent 85%
+    );
+
+    animation: lava-move-three 12s ease-in-out infinite alternate;
+}
+
+.lava-twelve {
+    width: 240px;
+    height: 180px;
+    top: 15%;
+    left: 15%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #EA580C 0%,
+        #B91C1C 55%,
+        transparent 85%
+    );
+
+    animation: lava-move-four 15s ease-in-out infinite alternate;
+}
+
+.lava-thirteen {
+    width: 160px;
+    height: 190px;
+    top: 55%;
+    left: 55%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #F59E0B 0%,
+        #EA580C 55%,
+        transparent 85%
+    );
+
+    animation: lava-move-one 10s ease-in-out infinite alternate-reverse;
+}
+
+.lava-fourteen {
+    width: 200px;
+    height: 150px;
+    top: 85%;
+    left: 75%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #B91C1C 0%,
+        #EA580C 55%,
+        transparent 85%
+    );
+
+    animation: lava-move-two 14s ease-in-out infinite alternate;
+}
+
+/* Organic movement animations */
+
+@keyframes lava-move-one {
+    0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        border-radius: 65% 35% 55% 45% / 45% 55% 35% 65%;
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: translate(100px, 90px) scale(1.2) rotate(30deg);
+        border-radius: 40% 60% 35% 65% / 60% 35% 65% 40%;
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translate(-50px, 150px) scale(0.85) rotate(-20deg);
+        border-radius: 55% 45% 70% 30% / 35% 65% 40% 60%;
+        opacity: 0.5;
+    }
+}
+
+@keyframes lava-move-two {
+    0% {
+        transform: translate(0, 0) scale(0.9) rotate(0deg);
+        border-radius: 45% 55% 65% 35% / 60% 40% 55% 45%;
+        opacity: 0.45;
+    }
+
+    50% {
+        transform: translate(-110px, 80px) scale(1.25) rotate(-35deg);
+        border-radius: 70% 30% 40% 60% / 40% 60% 35% 65%;
+        opacity: 0.75;
+    }
+
+    100% {
+        transform: translate(70px, -100px) scale(1) rotate(25deg);
+        border-radius: 35% 65% 55% 45% / 65% 35% 60% 40%;
+        opacity: 0.5;
+    }
+}
+
+@keyframes lava-move-three {
+    0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        border-radius: 60% 40% 45% 55% / 40% 60% 50% 50%;
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: translate(80px, -120px) scale(1.3) rotate(40deg);
+        border-radius: 35% 65% 60% 40% / 55% 45% 65% 35%;
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translate(-90px, 60px) scale(0.85) rotate(-25deg);
+        border-radius: 65% 35% 40% 60% / 45% 55% 35% 65%;
+        opacity: 0.45;
+    }
+}
+
+@keyframes lava-move-four {
+    0% {
+        transform: translate(0, 0) scale(1.1) rotate(0deg);
+        border-radius: 40% 60% 55% 45% / 55% 45% 60% 40%;
+        opacity: 0.45;
+    }
+
+    50% {
+        transform: translate(-100px, -90px) scale(0.85) rotate(-30deg);
+        border-radius: 65% 35% 40% 60% / 35% 65% 45% 55%;
+        opacity: 0.75;
+    }
+
+    100% {
+        transform: translate(80px, 110px) scale(1.25) rotate(35deg);
+        border-radius: 50% 50% 65% 35% / 60% 40% 35% 65%;
+        opacity: 0.45;
+    }
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 768px) {
+    .lava-shape {
+        filter: blur(28px);
+    }
+
+    .lava-one,
+    .lava-two,
+    .lava-three,
+    .lava-four {
+        width: 350px;
+        height: 350px;
+    }
+
+    .lava-five,
+    .lava-six,
+    .lava-seven,
+    .lava-eight {
+        width: 240px;
+        height: 240px;
+    }
+
+    .lava-nine,
+    .lava-ten,
+    .lava-eleven,
+    .lava-twelve,
+    .lava-thirteen,
+    .lava-fourteen {
+        width: 170px;
+        height: 170px;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .lava-shape {
+        animation: none;
+        will-change: auto;
+    }
+}
