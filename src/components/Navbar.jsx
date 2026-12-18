@@ -5,6 +5,7 @@ import './Navbar.css';
 const navigationItems = [
     { label: 'Home', id: 'home' },
     { label: 'About', id: 'about' },
+    { label: 'Experience', id: 'experience' },
     { label: 'Projects', id: 'projects' },
     { label: 'Contact', id: 'contact' }
 ];
@@ -13,29 +14,49 @@ function Navbar()
 {
     const [activeSection, setActiveSection] = useState('home');
     const [indicatorStyle, setIndicatorStyle] = useState({});
+    const [indicatorAnimating, setIndicatorAnimating] = useState(false);
+    const [menuOpen, setMenuOpen] = useState(false);
+
     const navRef = useRef(null);
     const linkRefs = useRef({});
+    const pendingSectionRef = useRef(null);
 
     useEffect(() =>
     {
         const updateIndicator = () =>
         {
             const activeLink = linkRefs.current[activeSection];
-            const nav = navRef.current;
 
-            if (!activeLink || !nav) return;
+            if (!activeLink || !navRef.current || !activeLink.offsetWidth) return;
 
             setIndicatorStyle({
-                width: `${activeLink.offsetWidth}px`,
-                transform: `translateX(${activeLink.offsetLeft}px)`
+                left: `${activeLink.offsetLeft}px`,
+                width: `${activeLink.offsetWidth}px`
             });
         };
 
         updateIndicator();
 
+        setIndicatorAnimating(true);
+
+        const animationTimeout = window.setTimeout(() =>
+        {
+            setIndicatorAnimating(false);
+        }, 460);
+
+        const resizeObserver = new ResizeObserver(updateIndicator);
+
+        if (navRef.current)
+            resizeObserver.observe(navRef.current);
+
         window.addEventListener('resize', updateIndicator);
 
-        return () => window.removeEventListener('resize', updateIndicator);
+        return () =>
+        {
+            window.clearTimeout(animationTimeout);
+            resizeObserver.disconnect();
+            window.removeEventListener('resize', updateIndicator);
+        };
     }, [activeSection]);
 
     useEffect(() =>
@@ -47,6 +68,22 @@ function Navbar()
         const observer = new IntersectionObserver(
             entries =>
             {
+                const pendingSection = pendingSectionRef.current;
+
+                if (pendingSection)
+                {
+                    const targetEntry = entries.find(
+                        entry => entry.target.id === pendingSection
+                    );
+
+                    if (!targetEntry || !targetEntry.isIntersecting) return;
+
+                    pendingSectionRef.current = null;
+                    setActiveSection(pendingSection);
+
+                    return;
+                }
+
                 const visibleSections = entries
                     .filter(entry => entry.isIntersecting)
                     .sort((a, b) =>
@@ -58,24 +95,63 @@ function Navbar()
             },
             {
                 root: null,
-                rootMargin: '-25% 0px -55% 0px',
+                rootMargin: '-35% 0px -50% 0px',
                 threshold: [0, 0.1, 0.25, 0.5, 0.75]
             }
         );
 
         sections.forEach(section => observer.observe(section));
 
-        return () => observer.disconnect();
+        const handleScrollEnd = () =>
+        {
+            pendingSectionRef.current = null;
+        };
+
+        window.addEventListener('scrollend', handleScrollEnd);
+
+        return () =>
+        {
+            observer.disconnect();
+            window.removeEventListener('scrollend', handleScrollEnd);
+        };
     }, []);
+
+    const handleNavigation = (sectionId) =>
+    {
+        pendingSectionRef.current = sectionId;
+        setActiveSection(sectionId);
+        setMenuOpen(false);
+    };
 
     return (
         <header className="navbar">
             <nav className="navbar-container" aria-label="Main navigation">
-                <a href="#home" className="navbar-logo">
+                <a
+                    href="#home"
+                    className="navbar-logo"
+                    onClick={() => handleNavigation('home')}
+                >
                     SM<span>.</span>
                 </a>
 
-                <div className="navbar-links" ref={navRef}>
+                <button
+                    type="button"
+                    className={`navbar-menu-button ${menuOpen ? 'open' : ''}`}
+                    aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                    aria-expanded={menuOpen}
+                    aria-controls="navbar-links"
+                    onClick={() => setMenuOpen(!menuOpen)}
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div
+                    id="navbar-links"
+                    className={`navbar-links ${menuOpen ? 'is-open' : ''}`}
+                    ref={navRef}
+                >
                     {navigationItems.map(item => (
                         <a
                             key={item.id}
@@ -89,14 +165,18 @@ function Navbar()
                             aria-current={
                                 activeSection === item.id ? 'location' : undefined
                             }
+                            onClick={() => handleNavigation(item.id)}
                         >
                             {item.label}
                         </a>
                     ))}
 
                     <span
-                        className="navbar-indicator"
+                        className={`navbar-indicator ${
+                            indicatorAnimating ? 'is-animating' : ''
+                        }`}
                         style={indicatorStyle}
+                        aria-hidden="true"
                     ></span>
                 </div>
             </nav>
