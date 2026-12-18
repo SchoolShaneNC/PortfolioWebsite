@@ -10,7 +10,14 @@
     scroll-margin-top: var(--navbar-offset);
 }
 
+
 /* Home */
+
+@property --resume-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
 
 .home-section {
     min-height: calc(100svh - var(--navbar-height));
@@ -25,35 +32,70 @@
 .home-content {
     width: 100%;
     max-width: 850px;
+    margin-left: clamp(0px, 6vw, 90px);
 }
 
-.home-intro-label,
-.section-label {
-    margin-bottom: 20px;
+.home-name {
+    display: inline-block;
 
-    color: var(--color-orange);
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 3px;
-}
+    color: transparent;
+    background-image: linear-gradient(
+        110deg,
+        #FFFFFF 0%,
+        #FFFFFF 38%,
+        #F59E0B 42%,
+        #FACC15 50%,
+        #EA580C 54%,
+        #FFFFFF 66%,
+        #FFFFFF 100%
+    );
+    background-size: 300% 100%;
+    background-position: 100% 0;
 
-.home-content h1 {
-    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    font-size: clamp(3.2rem, 7vw, 5.8rem);
     font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -4px;
+    line-height: 1.08;
+    letter-spacing: -3px;
+
+    filter: drop-shadow(0 0 12px rgba(234, 88, 12, 0.12));
+
+    animation: name-light-sweep 5s ease-in-out 1.3s infinite;
 }
 
-.home-content h1 span {
-    color: var(--color-orange);
+.home-name span {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
 }
 
-.home-content h2 {
+.home-title {
     margin-top: 18px;
 
-    color: #D4D4D8;
-    font-size: clamp(1.5rem, 3vw, 2.3rem);
+    color: transparent;
+    background-image: linear-gradient(
+        110deg,
+        #D4D4D8 0%,
+        #D4D4D8 38%,
+        #F59E0B 46%,
+        #FACC15 50%,
+        #EA580C 54%,
+        #D4D4D8 63%,
+        #D4D4D8 100%
+    );
+    background-size: 250% 100%;
+    background-position: 100% 0;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
     font-weight: 500;
+
+    animation: title-light-sweep 5.6s ease-in-out 1.2s infinite;
 }
 
 .home-description {
@@ -72,7 +114,6 @@
     margin-top: 35px;
 }
 
-.primary-button,
 .secondary-button {
     min-height: 48px;
     padding: 13px 25px;
@@ -80,6 +121,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 12px;
 
     border-radius: 6px;
     font-size: 0.95rem;
@@ -91,35 +133,193 @@
         transform 0.25s ease;
 }
 
-.primary-button {
+.resume-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
     color: #FFFFFF;
-    background: var(--color-red);
-    border: 1px solid var(--color-red);
+    background: rgba(11, 11, 13, 0.8);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+
+    cursor: not-allowed;
 }
 
-.primary-button:hover {
-    background: #991B1B;
-    border-color: #991B1B;
+.resume-button::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    padding: 1.5px;
+    border-radius: inherit;
+
+    background: conic-gradient(
+        from var(--resume-angle),
+        transparent 0deg 310deg,
+        rgba(234, 88, 12, 0.35) 325deg,
+        #F59E0B 337deg,
+        #FACC15 345deg,
+        #F59E0B 353deg,
+        transparent 360deg
+    );
+
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    animation: resume-border-travel 2.6s linear infinite;
+    pointer-events: none;
+}
+
+.resume-button:disabled {
+    opacity: 1;
+}
+
+.resume-icon {
+    flex-shrink: 0;
+
+    color: #F59E0B;
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease;
+}
+
+.resume-button:not(:disabled) {
+    cursor: pointer;
+}
+
+.resume-button:not(:disabled):hover {
+    background: rgba(234, 88, 12, 0.12);
+    border-color: rgba(245, 158, 11, 0.45);
     transform: translateY(-2px);
 }
 
-.secondary-button {
-    color: #FFFFFF;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.secondary-button:disabled {
-    color: #A1A1AA;
-    border-color: rgba(255, 255, 255, 0.12);
-    cursor: not-allowed;
-    opacity: 0.65;
+.resume-button:not(:disabled):hover .resume-icon {
+    color: #FACC15;
+    transform: translateY(3px);
 }
 
 .resume-placeholder {
     margin-top: 12px;
     color: #71717A;
     font-size: 0.8rem;
+}
+
+/* Home animations */
+
+@keyframes name-light-sweep {
+    0%, 5% {
+        background-position: 100% 0;
+    }
+
+    65% {
+        background-position: 0% 0;
+    }
+
+    85%, 100% {
+        background-position: 0% 0;
+    }
+}
+
+@keyframes title-light-sweep {
+    0%, 5% {
+        background-position: 100% 0;
+    }
+
+    65% {
+        background-position: 0% 0;
+    }
+
+    75%, 100% {
+        background-position: 0% 0;
+    }
+}
+
+@keyframes resume-border-travel {
+    from {
+        --resume-angle: 0deg;
+    }
+
+    to {
+        --resume-angle: 360deg;
+    }
+}
+
+/* Home responsive */
+
+@media (max-width: 768px) {
+    .home-content {
+        margin-left: 0;
+    }
+
+    .home-name {
+        font-size: clamp(3rem, 10vw, 4.5rem);
+        letter-spacing: -2px;
+    }
+
+    .home-title {
+        font-size: clamp(1.4rem, 5vw, 1.9rem);
+    }
+
+    .home-description {
+        max-width: 540px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-name {
+        font-size: clamp(2.6rem, 11vw, 3.5rem);
+        letter-spacing: -1.5px;
+    }
+
+    .home-description {
+        font-size: 0.95rem;
+    }
+
+    .home-buttons {
+        margin-top: 28px;
+    }
+
+    .resume-button {
+        min-height: 48px;
+        padding: 12px 20px;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .home-name,
+    .home-title,
+    .resume-button::before {
+        animation: none;
+    }
+
+    .home-name,
+    .home-title {
+        background-position: 50% 0;
+    }
+
+    .resume-button::before {
+        background: linear-gradient(
+            90deg,
+            rgba(245, 158, 11, 0.35),
+            rgba(250, 204, 21, 0.35)
+        );
+    }
+
+    .resume-icon {
+        transition: none;
+    }
+
+    .resume-button:not(:disabled):hover .resume-icon {
+        transform: none;
+    }
 }
 
 /* About */
