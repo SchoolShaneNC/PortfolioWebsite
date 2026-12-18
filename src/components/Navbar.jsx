@@ -5,12 +5,13 @@ import './Navbar.css';
 const navigationItems = [
     { label: 'Home', id: 'home' },
     { label: 'About', id: 'about' },
+    { label: 'Skills', id: 'skills' },
     { label: 'Experience', id: 'experience' },
     { label: 'Projects', id: 'projects' },
     { label: 'Contact', id: 'contact' }
 ];
 
-function Navbar()
+function Navbar({ onActiveSectionChange })
 {
     const [activeSection, setActiveSection] = useState('home');
     const [indicatorStyle, setIndicatorStyle] = useState({});
@@ -65,9 +66,25 @@ function Navbar()
             .map(item => document.getElementById(item.id))
             .filter(Boolean);
 
+        const visibleSections = new Map();
+
+        const updateActiveSection = (sectionId) =>
+        {
+            setActiveSection(sectionId);
+            onActiveSectionChange(sectionId);
+        };
+
         const observer = new IntersectionObserver(
             entries =>
             {
+                entries.forEach(entry =>
+                {
+                    if (entry.isIntersecting)
+                        visibleSections.set(entry.target.id, entry.intersectionRatio);
+                    else
+                        visibleSections.delete(entry.target.id);
+                });
+
                 const pendingSection = pendingSectionRef.current;
 
                 if (pendingSection)
@@ -79,19 +96,16 @@ function Navbar()
                     if (!targetEntry || !targetEntry.isIntersecting) return;
 
                     pendingSectionRef.current = null;
-                    setActiveSection(pendingSection);
+                    updateActiveSection(pendingSection);
 
                     return;
                 }
 
-                const visibleSections = entries
-                    .filter(entry => entry.isIntersecting)
-                    .sort((a, b) =>
-                        b.intersectionRatio - a.intersectionRatio
-                    );
+                const currentSections = [...visibleSections.entries()]
+                    .sort((a, b) => b[1] - a[1]);
 
-                if (visibleSections.length > 0)
-                    setActiveSection(visibleSections[0].target.id);
+                if (currentSections.length > 0)
+                    updateActiveSection(currentSections[0][0]);
             },
             {
                 root: null,
@@ -114,13 +128,19 @@ function Navbar()
             observer.disconnect();
             window.removeEventListener('scrollend', handleScrollEnd);
         };
-    }, []);
+    }, [onActiveSectionChange]);
 
     const handleNavigation = (sectionId) =>
     {
         pendingSectionRef.current = sectionId;
-        setActiveSection(sectionId);
+        updateNavigation(sectionId);
         setMenuOpen(false);
+    };
+
+    const updateNavigation = (sectionId) =>
+    {
+        setActiveSection(sectionId);
+        onActiveSectionChange(sectionId);
     };
 
     return (
