@@ -19,6 +19,8 @@
     --color-muted: #A1A1AA;
 
     --navbar-height: 76px;
+    --navbar-height: 76px;
+    --navbar-offset: 108px;
 }
 
 * {
@@ -29,7 +31,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: var(--navbar-height);
+    scroll-padding-top: var(--navbar-offset);
 }
 
 body {

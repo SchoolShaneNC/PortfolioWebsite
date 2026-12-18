@@ -7,7 +7,7 @@
     display: flex;
     align-items: center;
 
-    scroll-margin-top: var(--navbar-height);
+    scroll-margin-top: var(--navbar-offset);
 }
 
 /* Home */
@@ -179,6 +179,118 @@
     font-size: 1.05rem;
     line-height: 1.8;
 }
+
+
+/* Experience */
+
+.experience-section {
+    min-height: 90svh;
+
+    background: linear-gradient(
+        180deg,
+        rgba(11, 11, 13, 0.85),
+        rgba(20, 12, 12, 0.8)
+    );
+}
+
+.experience-content {
+    max-width: 900px;
+}
+
+.experience-introduction {
+    margin-bottom: 35px;
+}
+
+.experience-list {
+    display: grid;
+    gap: 22px;
+}
+
+.experience-entry {
+    padding: 26px;
+
+    background: rgba(11, 11, 13, 0.55);
+    border: 1px solid rgba(234, 88, 12, 0.2);
+    border-radius: 12px;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.experience-entry-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.experience-entry h3 {
+    color: #FFFFFF;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.experience-company {
+    margin-top: 6px;
+    color: var(--color-orange);
+    font-weight: 600;
+}
+
+.experience-dates {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.experience-description {
+    margin-top: 20px;
+
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.experience-details {
+    margin-top: 24px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.experience-details h4 {
+    margin-bottom: 10px;
+
+    color: #F5F5F5;
+    font-size: 0.9rem;
+}
+
+.experience-details p,
+.experience-details li {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.experience-details ul {
+    padding-left: 18px;
+}
+
+@media (max-width: 600px) {
+    .experience-entry {
+        padding: 20px;
+    }
+
+    .experience-entry-heading {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .experience-details {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+
 
 @media (max-width: 768px) {
     .page-section {
