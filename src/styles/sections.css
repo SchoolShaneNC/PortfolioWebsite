@@ -324,15 +324,262 @@
 
 /* About */
 
+
+/* About */
+
 .about-section {
-    min-height: 75svh;
+    min-height: 78svh;
 
     background: linear-gradient(
         180deg,
-        rgba(11, 11, 13, 0.55),
-        rgba(11, 11, 13, 0.85)
+        rgba(11, 11, 13, 0.35),
+        rgba(11, 11, 13, 0.65)
     );
 }
+
+.about-layout {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: clamp(45px, 7vw, 90px);
+}
+
+/* Portrait */
+
+.about-portrait {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+    isolation: isolate;
+}
+
+.about-portrait::before {
+    content: "";
+
+    position: absolute;
+    inset: 8% -8%;
+    z-index: -1;
+
+    background: linear-gradient(
+        135deg,
+        rgba(185, 28, 28, 0.35),
+        rgba(234, 88, 12, 0.3),
+        rgba(245, 158, 11, 0.15)
+    );
+
+    filter: blur(35px);
+    opacity: 0.7;
+
+    transition: opacity 0.4s ease;
+}
+
+.about-portrait:hover::before {
+    opacity: 1;
+}
+
+.portrait-panel {
+    position: absolute;
+    inset: 20px -18px -18px 18px;
+    z-index: -1;
+
+    border: 1px solid rgba(234, 88, 12, 0.2);
+    border-radius: 14px;
+
+    background: rgba(11, 11, 13, 0.65);
+}
+
+.about-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+.portrait-placeholder span {
+    color: var(--color-orange);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.portrait-placeholder p {
+    color: #A1A1AA;
+    font-size: 0.9rem;
+}
+
+/* About content */
+
+.about-content {
+    width: 100%;
+    max-width: 650px;
+}
+
+.about-content h2 {
+    margin-bottom: 22px;
+
+    color: #FFFFFF;
+    font-size: clamp(2.3rem, 4.5vw, 3.5rem);
+    font-weight: 750;
+    letter-spacing: -2px;
+}
+
+.about-content h2 span {
+    color: var(--color-orange);
+}
+
+.about-mission {
+    position: relative;
+    margin: 0 0 26px;
+    padding-left: 20px;
+
+    border-left: 3px solid var(--color-orange);
+}
+
+.about-mission p {
+    color: #F5D38A;
+    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.about-introduction {
+    display: grid;
+    gap: 16px;
+}
+
+.about-introduction p {
+    color: #D4D4D8;
+    font-size: 0.98rem;
+    line-height: 1.8;
+}
+
+/* About entrance animations */
+
+.about-waiting .about-portrait,
+.about-waiting .about-mission,
+.about-waiting .about-introduction {
+    opacity: 0;
+}
+
+.about-waiting .about-portrait {
+    transform: translateY(25px);
+}
+
+.about-waiting .about-mission {
+    transform: translateY(15px);
+}
+
+.about-waiting .about-introduction {
+    transform: translateY(15px);
+}
+
+.about-visible .about-portrait,
+.about-visible .about-mission,
+.about-visible .about-introduction {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.about-visible .about-mission {
+    transition-delay: 0.2s;
+}
+
+.about-visible .about-introduction {
+    transition-delay: 0.4s;
+}
+
+/* About responsive */
+
+@media (max-width: 900px) {
+    .about-layout {
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 45px;
+    }
+
+    .about-portrait {
+        max-width: 320px;
+    }
+}
+
+@media (max-width: 700px) {
+    .about-section {
+        min-height: auto;
+    }
+
+    .about-layout {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .about-portrait {
+        width: 75%;
+        max-width: 300px;
+    }
+
+    .about-content {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-layout {
+        gap: 45px;
+    }
+
+    .about-portrait {
+        width: 82%;
+    }
+
+    .about-content h2 {
+        font-size: 2.4rem;
+    }
+
+    .about-mission {
+        padding-left: 15px;
+    }
+
+    .about-introduction p {
+        font-size: 0.95rem;
+    }
+}
+
+/* About reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .about-waiting .about-portrait,
+    .about-waiting .about-mission,
+    .about-waiting .about-introduction {
+        opacity: 1;
+        transform: none;
+    }
+
+    .about-visible .about-portrait,
+    .about-visible .about-mission,
+    .about-visible .about-introduction {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .about-portrait::before {
+        transition: none;
+    }
+}
+
 
 /* Projects */
 
